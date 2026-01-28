@@ -1,10 +1,16 @@
 export enum Category {
   NEWS = 'News',
+  STARTUP = 'Startups',
   GOOD_INDIANS = 'Good Indians',
   GLOBAL_INDIANS = 'Global Indians',
+  SUSTAINABILITY = 'Sustainability',
   CULTURE = 'Culture',
   LITERATURE = 'Literature',
-  FILM = 'Film'
+  FILM = 'Film',
+  TRAVEL = 'Travel',
+  FOOD = 'Food',
+  HISTORY = 'History',
+  EDUCATION = 'Education'
 }
 
 export interface Article {

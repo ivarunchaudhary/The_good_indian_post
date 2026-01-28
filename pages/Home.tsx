@@ -9,15 +9,21 @@ export const Home: React.FC = () => {
   const { articles } = useContent();
   
   // Logic to find featured and latest
-  // Ensuring we have enough data to fill sections
   const featuredArticle = articles.find(a => a.featured) || articles[0];
   const topPicks = articles.filter(a => a.id !== featuredArticle.id).slice(0, 4);
   
   // Spotlight Section (Good Indians)
   const spotlightArticles = articles.filter(a => a.category === Category.GOOD_INDIANS).slice(0, 2);
   
-  // Latest News
-  const latestNews = articles.filter(a => a.category === Category.NEWS).slice(0, 3);
+  // Startups (Founder First)
+  const startupArticles = articles.filter(a => a.category === Category.STARTUP).slice(0, 3);
+
+  // Sustainability & Living
+  const livingArticles = articles.filter(a => 
+    a.category === Category.SUSTAINABILITY || 
+    a.category === Category.TRAVEL || 
+    a.category === Category.FOOD
+  ).slice(0, 4);
   
   // Culture / Visual Stories
   const cultureArticles = articles.filter(a => a.category === Category.CULTURE || a.category === Category.FILM).slice(0, 4);
@@ -61,8 +67,28 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* Founder First / Startups Section */}
+      {startupArticles.length > 0 && (
+          <section className="bg-yellow-50 dark:bg-yellow-900/10 py-16 border-y border-yellow-100 dark:border-yellow-900/30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12">
+                     <span className="text-brand-gold text-xs font-bold uppercase tracking-widest mb-2 block">Innovation</span>
+                     <h2 className="font-black text-4xl md:text-5xl text-gray-900 dark:text-white mb-2">Founder First</h2>
+                     <p className="text-gray-600 dark:text-gray-400 font-serif italic">Stories from the startup trenches.</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {startupArticles.map(article => (
+                        <div key={article.id} className="bg-white dark:bg-gray-900 p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+                             <ArticleCard article={article} variant="vertical" />
+                        </div>
+                    ))}
+                </div>
+            </div>
+          </section>
+      )}
+
       {/* Conversations / Featured Series Strip */}
-      <section className="bg-gray-50 dark:bg-gray-800 border-y border-gray-200 dark:border-gray-700 py-12 transition-colors">
+      <section className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 py-12 transition-colors">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
              <div className="flex items-center mb-8">
                  <h2 className="font-serif text-3xl font-bold text-gray-900 dark:text-white mr-4">Featured Series</h2>
@@ -116,6 +142,21 @@ export const Home: React.FC = () => {
             </div>
         </div>
       </section>
+      
+      {/* Sustainability & Living Grid */}
+      {livingArticles.length > 0 && (
+         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-gray-100 dark:border-gray-800">
+             <div className="flex justify-between items-end mb-8">
+                <h2 className="font-serif text-3xl font-bold text-gray-900 dark:text-white">Sustainable Living & Travel</h2>
+                <Link to="/category/Sustainability" className="text-brand-red text-xs font-bold uppercase tracking-widest">More Stories</Link>
+             </div>
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                 {livingArticles.map(article => (
+                     <ArticleCard key={article.id} article={article} variant="vertical" />
+                 ))}
+             </div>
+         </section>
+      )}
 
       {/* Full Width Banner Ad */}
       <AdSlot type="in-content" className="max-w-4xl mx-auto my-8" />
@@ -130,7 +171,7 @@ export const Home: React.FC = () => {
          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
              {globalArticles.length > 0 ? globalArticles.map(article => (
                  <ArticleCard key={article.id} article={article} variant="vertical" />
-             )) : latestNews.map(article => ( // Fallback
+             )) : topPicks.map(article => ( // Fallback
                  <ArticleCard key={article.id} article={article} variant="vertical" />
              ))}
          </div>

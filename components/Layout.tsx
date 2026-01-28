@@ -11,7 +11,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
 
-  const navItems = Object.values(Category);
+  // Custom nav order to match the depth of content
+  const mainNavItems = [
+      Category.NEWS,
+      Category.STARTUP,
+      Category.SUSTAINABILITY,
+      Category.GOOD_INDIANS,
+      Category.CULTURE,
+      Category.FILM
+  ];
+
+  const allNavItems = Object.values(Category);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,7 +47,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="max-w-7xl mx-auto flex justify-between items-center">
             <div className="flex space-x-6">
                  <span>{new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                 <span>Trending: Tech, Startups, Culture</span>
+                 <span>Trending: Budget 2026, AI Startups, Winter Travel</span>
             </div>
             <div className="space-x-6">
                 <Link to="/about" className="hover:text-brand-red transition-colors">About</Link>
@@ -79,7 +89,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center">
               <nav className="flex space-x-6 mr-6">
-                {navItems.slice(0, 5).map((item) => (
+                {mainNavItems.map((item) => (
                   <Link
                     key={item}
                     to={`/category/${item}`}
@@ -131,10 +141,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 absolute w-full left-0 top-full shadow-lg h-screen z-50">
+          <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 absolute w-full left-0 top-full shadow-lg h-[calc(100vh-64px)] overflow-y-auto z-50">
             <div className="p-6 space-y-6">
                <div className="space-y-4">
-                {navItems.map((item) => (
+                {allNavItems.map((item) => (
                     <Link
                     key={item}
                     to={`/category/${item}`}
@@ -181,17 +191,17 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </div>
 
                 <div className="md:col-span-2">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-6">Sections</h3>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-6">Explore</h3>
                     <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
-                        <li><Link to="/category/News" className="hover:text-brand-red transition-colors">News</Link></li>
-                        <li><Link to="/category/Good Indians" className="hover:text-brand-red transition-colors">Good Indians</Link></li>
-                        <li><Link to="/category/Culture" className="hover:text-brand-red transition-colors">Culture</Link></li>
-                        <li><Link to="/category/Film" className="hover:text-brand-red transition-colors">Film</Link></li>
+                        <li><Link to="/category/Startups" className="hover:text-brand-red transition-colors">Startups</Link></li>
+                        <li><Link to="/category/Sustainability" className="hover:text-brand-red transition-colors">Sustainability</Link></li>
+                        <li><Link to="/category/Travel" className="hover:text-brand-red transition-colors">Travel</Link></li>
+                        <li><Link to="/category/Film" className="hover:text-brand-red transition-colors">Film Reviews</Link></li>
                     </ul>
                 </div>
 
                 <div className="md:col-span-2">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-6">About</h3>
+                    <h3 className="text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-gray-100 mb-6">Company</h3>
                      <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
                         <li><Link to="/about" className="hover:text-brand-red transition-colors">Our Story</Link></li>
                         <li><Link to="/careers" className="hover:text-brand-red transition-colors">Careers</Link></li>
